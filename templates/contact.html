@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 60%;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.contact-section {
+    display: flex;
+    justify-content: space-between;
+}
+
+.contact-form, .contact-info {
+    width: 48%;
+    text-align: left;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #fbb034;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #ffa500;
+}
+
+.terms {
+    font-size: 14px;
+}
+
+.captcha {
+    margin: 10px 0;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+h3 {
+    color: #333;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Get in touch with us</h2>
+
+        <div class="contact-section">
+            <div class="contact-form">
+                <form>
+                    <input type="text" placeholder="Company Name *" required>
+                    <input type="text" placeholder="Contact Name *" required>
+                    <input type="text" placeholder="Contact Number *" required>
+                    <input type="email" placeholder="Contact Email *" required>
+                    <textarea placeholder="Message *" required></textarea>
+                     
+                    <label class="terms">
+                        <input type="checkbox" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+                    </label>
+                      
+                    <div class="captcha">
+                        <input type="checkbox" required> I'm not a robot
+                    </div>
+                     
+                    <button type="submit">Send Request</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h3>Contact information</h3>
+                <p><strong>Bangalore</strong><br>145 AI IT Action-I,Bangalore,India 560001</p>
+                <p><strong>+103-334-5678</strong></p>
+                <p><strong>support@faceattendance.com</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

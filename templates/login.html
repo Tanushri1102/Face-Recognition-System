@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, blue, purple);
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .login-container {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+
+        }
+        .login-container input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .login-container button {
+            width: 100%;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .login-container button:hover {
+            background: darkblue;
+        }
+    </style>
+<script>
+
+    function loginUser(event) {
+        event.preventDefault(); // Prevent form submission
+        let username = document.getElementById('username').value;
+        let password = document.getElementById('password').value;
+
+        // Simple check for demo (Replace with real authentication)
+        if (username && password) {
+            alert("Login Successful!");
+            window.location.href = 'camera.html'; // Redirect to Camera Page
+        } else {
+            alert("Please enter username and password.");
+        }
+    }
+    </script>
+</head>
+    <body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form onsubmit="login(event)">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <script>
+        function login(event) {
+            event.preventDefault();
+            // Here, you can add authentication logic (e.g., checking credentials)
+            // Redirecting to the camera page after login
+            window.location.href = "camera.html"; 
+        }
+    </script>
+
+</body>
+</html>

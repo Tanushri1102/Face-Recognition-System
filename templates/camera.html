@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Capture</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(to right, blue, purple);
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        video, canvas {
+            border: 2px solid white;
+            border-radius: 10px;
+            margin: 10px;
+        }
+        .button-container {
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+<body>
+    <h2>Capture Your Image</h2>
+    <video id="video" width="320" height="240" autoplay playsinline></video>
+    <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+    
+    <div class="button-container">
+        <button id="capture">Capture</button>
+        <button id="save">Save</button>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const captureButton = document.getElementById('capture');
+        const saveButton = document.getElementById('save');
+        const context = canvas.getContext('2d');
+
+        // ✅ Improved Camera Access Code
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+            } catch (error) {
+                console.error("Camera access denied or not available:", error);
+                alert("Error: Unable to access the camera. Please check your permissions.");
+            }
+        }
+
+        // Start the camera when the page loads
+        startCamera();
+
+        // Capture image from video
+        captureButton.addEventListener('click', () => {
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            canvas.style.display = 'block';
+            video.style.display = 'none';
+        });
+
+        // Save image (Mock Function, can be linked to backend)
+        saveButton.addEventListener('click', () => {
+            const imageData = canvas.toDataURL('image/png');
+            console.log("Image Data URL:", imageData);
+            alert("Image captured successfully!");
+        });
+    </script>
+</body>
+</html>

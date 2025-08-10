@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fingerprint Upload</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(to right, blue, purple);
+            color: rgb(255, 255, 255);
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        h1 {
+            font-size: 40px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .fingerprint-container {
+            margin-top: 20px;
+            background: rgb(255, 255, 255);
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Fingerprint Upload</h1>
+    
+    <div class="fingerprint-container">
+        <p>Upload your fingerprint image:</p>
+        <input type="file" id="fingerprintUpload" name="fingerprintUpload" accept="image/png, image/jpeg" required>
+        <button onclick="uploadFingerprint()">Upload</button>
+    </div>
+
+    <script>
+        function uploadFingerprint() {
+            const fileInput = document.getElementById('fingerprintUpload');
+            if (fileInput.files.length === 0) {
+                alert("Please select a fingerprint image to upload.");
+                return;
+            }
+            const file = fileInput.files[0];
+            // Here you would typically send the file to your server
+            alert("Fingerprint uploaded successfully: " + file.name);
+        }
+    </script>
+</body>
+</html>
